@@ -37,7 +37,7 @@ a{color:var(--accent-secondary);font-family:var(--mono);font-weight:600;text-dec
 .location{color:var(--muted);font:11px/1.45 var(--mono);overflow-wrap:anywhere}
 .timeline-heading .location{display:block;margin-top:3px}
 .step-count{flex:none;padding:6px 10px;border:1px solid var(--line);background:white;color:var(--accent);font-size:.75rem;font-weight:600}
-.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.7fr);height:472px}
+.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.7fr);min-height:472px}
 .code-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;background:var(--code);color:var(--code-ink)}
 .code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #34413b;color:#9fb0a7;font:11px var(--mono)}
 .code-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid #34413b;color:#9fb0a7;font:11px var(--mono)}
@@ -89,8 +89,8 @@ html.geek-mode .timeline{border-color:var(--accent-secondary)}html.geek-mode .ge
 .empty-state,.limit-warning{padding:28px;border:1px solid var(--line);border-radius:3px;background:white}.empty-state h2{margin-top:0}.empty-state p{margin-bottom:0;color:var(--muted)}
 .limit-warning{margin:0 24px 24px;border-color:#edc3ba;background:#fff5f2;color:var(--danger);font-size:.85rem}
 .token.comment,.token.prolog,.token.doctype,.token.cdata{color:#819087}.token.punctuation{color:#b7c2bc}.token.namespace{opacity:.75}.token.property,.token.tag,.token.constant,.token.symbol,.token.deleted{color:#ff9685}.token.boolean,.token.number{color:#e6bd7a}.token.selector,.token.attr-name,.token.string,.token.char,.token.builtin,.token.inserted{color:#a8d7a9}.token.operator,.token.entity,.token.url{color:#d7dfda}.token.atrule,.token.attr-value,.token.keyword{color:#82bde9}.token.function,.token.class-name{color:#e6a5d2}.token.regex,.token.important,.token.variable{color:#f0cd72}
-@media(max-width:850px){.workspace{grid-template-columns:1fr;grid-template-rows:472px 190px;height:auto}.change-card{border-left:0;border-top:1px solid var(--line)}.page-header{align-items:flex-start;flex-direction:column}.disclaimer{width:100%}.run-label{width:100%}}
-@media(max-width:560px){.shell{width:calc(100% - 20px);padding-top:26px}.timeline-heading,.history{padding-inline:15px}.timeline-nav{grid-template-columns:92px minmax(0,1fr)}.progress-wrap{grid-column:1/-1;grid-row:1}.nav-action{width:100%;height:70px}.rating{grid-template-columns:minmax(0,1fr) 62px 62px}.rating span{grid-column:1/-1}.workspace{grid-template-rows:420px 190px}.code-view{font-size:11.5px}.code-line{min-width:480px}.history summary{grid-template-columns:30px minmax(0,1fr) 14px}.commit-location{display:none}.geek-toggle{top:96px;writing-mode:horizontal-tb}.geek-drawer{width:100%;border-left:0}.geek-drawer-header,.geek-drawer-body{padding:18px 16px}html.geek-mode .geek-toggle{right:0}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr;grid-template-rows:minmax(472px,auto) 190px}.change-card{border-left:0;border-top:1px solid var(--line)}.page-header{align-items:flex-start;flex-direction:column}.disclaimer{width:100%}.run-label{width:100%}}
+@media(max-width:560px){.shell{width:calc(100% - 20px);padding-top:26px}.timeline-heading,.history{padding-inline:15px}.timeline-nav{grid-template-columns:92px minmax(0,1fr)}.progress-wrap{grid-column:1/-1;grid-row:1}.nav-action{width:100%;height:70px}.rating{grid-template-columns:minmax(0,1fr) 62px 62px}.rating span{grid-column:1/-1}.workspace{grid-template-rows:minmax(420px,auto) 190px}.code-view{font-size:11.5px}.code-line{min-width:480px}.history summary{grid-template-columns:30px minmax(0,1fr) 14px}.commit-location{display:none}.geek-toggle{top:96px;writing-mode:horizontal-tb}.geek-drawer{width:100%;border-left:0}.geek-drawer-header,.geek-drawer-body{padding:18px 16px}html.geek-mode .geek-toggle{right:0}}
 </style>
 </head>
 <body>
@@ -308,7 +308,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     geekDrawer?.setAttribute("aria-hidden",String(!enabled));
     if(geekDrawer)geekDrawer.inert=!enabled;
     geekToggle?.setAttribute("aria-expanded",String(enabled));
-    if(enabled)renderGeek();
     document.dispatchEvent(new CustomEvent("geekmodechange",{detail:{enabled}}));
   }
   geekToggle?.addEventListener("click",()=>setGeekMode(!geekMode));

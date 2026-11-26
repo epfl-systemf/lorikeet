@@ -87,9 +87,9 @@ scaffold_projects/find/
     └── plugins.sbt
 ```
 
-Use the sbt/Scalafix setup above, point `build.sbt` at the locally published Lorikeet version, and put assignment-specific rules in `.lorikeet.conf`. The batch script creates the target source directories and removes each copied submission after checking it.
+Use the sbt/Scalafix setup above, point `build.sbt` at the locally published Lorikeet version, and put assignment-specific rules in `.lorikeet.conf`. The batch script creates target source directories and, after checking, restores any pre-existing target files or removes newly created ones.
 
-The included `find` scaffold pins Lorikeet `0.1.0`. Before grading with it, publish the current local rules under that version from the repository root:
+The included `find` scaffold pins Lorikeet `0.1.0-local`. Before grading with it, publish the current local rules under that version from the repository root:
 
 ```bash
 cd lorikeet

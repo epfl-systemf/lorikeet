@@ -1,4 +1,4 @@
-//> using file Check.scala
+//> using file ../Check.scala
 //> using test.dep org.scalameta::munit:1.3.6
 
 import java.nio.charset.StandardCharsets.UTF_8
@@ -12,6 +12,7 @@ class FindRuleShapesTest extends munit.FunSuite:
     val root = Files.createTempDirectory("find-rule-shapes-")
     val scaffold = Paths.get("scaffold_projects/find").toAbsolutePath.normalize()
     val lab = root.resolve("lab")
+    Files.copy(scaffold.getParent.resolve("common.lorikeet.conf"), root.resolve("common.lorikeet.conf"))
     val student = root.resolve("students/student-0")
     val relative = Paths.get("src/main/scala/find/find.scala")
     def write(path: Path, value: String): Unit =

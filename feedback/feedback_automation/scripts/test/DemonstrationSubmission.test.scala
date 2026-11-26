@@ -1,4 +1,4 @@
-//> using file Check.scala
+//> using file ../Check.scala
 //> using test.dep org.scalameta::munit:1.3.6
 
 import java.nio.file.{Files, Paths}
@@ -10,6 +10,7 @@ class DemonstrationSubmissionTest extends munit.FunSuite:
   test("find demonstration reaches later rules after earlier rewrites") {
     val root = Files.createTempDirectory("find-demonstration-")
     val scaffold = Paths.get("scaffold_projects/find").toAbsolutePath.normalize()
+    Files.copy(scaffold.getParent.resolve("common.lorikeet.conf"), root.resolve("common.lorikeet.conf"))
     val lab = root.resolve("lab")
     Seq("build.sbt", ".scalafmt.conf", ".lorikeet.conf",
       "project/plugins.sbt", "project/build.properties",

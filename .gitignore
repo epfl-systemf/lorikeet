@@ -52,5 +52,5 @@ feedback/website/*.bak
 /feedback/feedback_automation/output/
 /student-lab-submissions/*
 !/student-lab-submissions/test/
-/scaffold_projects
-!/scaffold_projects/test
+/scaffold_projects/find/CODE_SMELLS.md
+/scaffold_projects/find/grading/

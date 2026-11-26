@@ -86,10 +86,10 @@ same original flock.
 ## Build and Lorikeet
 
 The project is configured for Scala 3, SemanticDB, Scalafmt, and Lorikeet
-`ch.epfl.systemf:lorikeet_3:0.1.0`, matching the Find scaffold. Its
+`ch.epfl.systemf:lorikeet_3:0.1.0-local`, matching the Find scaffold. Its
 `.lorikeet.conf` includes `../common.lorikeet.conf` and the Boids rules: it
 contains structural rewrites for common infix/conditional forms, immutable
-style and loop shapes, predefined `Vector2` constants, zero-vector arithmetic,
+style and loop shapes, predefined `Vector2` constants,
 and direct `BoidCons`/`BoidNil` construction. These are syntax rules only; they
 do not claim to prove simulation behavior.
 

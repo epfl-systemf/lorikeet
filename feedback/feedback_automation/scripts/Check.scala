@@ -105,6 +105,12 @@ object CheckTool:
     if (missing.nonEmpty) then
       return logAndReturn(MissingFiles(studentId, missing))
 
+    // Some scaffolds contain starter definitions that other submission files need.
+    if contexts.exists(ctx => Files.exists(ctx.labPath) && !Files.isRegularFile(ctx.labPath)) then
+      return logAndReturn(ProcessingError(studentId))
+    val previousFiles = contexts.map { ctx =>
+      ctx.labPath -> (if Files.isRegularFile(ctx.labPath) then Some(Files.readAllBytes(ctx.labPath)) else None)
+    }.toMap
     Files.createDirectories(historyTemp)
     clearDirectory(historyTemp)
     try {
@@ -231,7 +237,9 @@ object CheckTool:
     } finally {
       // Cleanup submission
       contexts.foreach { ctx =>
-        Files.deleteIfExists(ctx.labPath)
+        previousFiles(ctx.labPath) match
+          case Some(contents) => Files.write(ctx.labPath, contents)
+          case None => Files.deleteIfExists(ctx.labPath)
         Files.deleteIfExists(ctx.preSnap)
         Files.deleteIfExists(ctx.postSnap)
       }

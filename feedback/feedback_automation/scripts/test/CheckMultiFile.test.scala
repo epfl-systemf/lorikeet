@@ -1,4 +1,4 @@
-//> using file Check.scala
+//> using file ../Check.scala
 //> using file ../../website/GenerateFeedback.scala
 //> using file ../../website/FeedbackFiles.scala
 //> using file ../../website/FeedbackReview.scala

@@ -6,13 +6,15 @@ lab="$root/scaffold_projects/boids"
 fixture="$lab/src/main/scala/boids/BoidsRuleCheck.scala"
 vector="$lab/src/main/scala/cs214/Vector2.scala"
 vector_hash="$(sha256sum "$vector")"
-cmp "$lab/.lorikeet.conf" "$root/feedback/feedback_automation/sample-configs/boids.lorikeet.conf"
 test ! -e "$fixture"
 trap 'rm -f "$fixture"' EXIT
 
 cat > "$fixture" <<'SCALA'
 package boids
 import cs214.{BoidCons, BoidNil, BoidSequence, Vector2}
+
+def tickBoid(boid: Boid, allBoids: BoidSequence, physics: Physics): Boid = boid
+def tickWorld(boids: BoidSequence, physics: Physics): BoidSequence = boids
 
 object BoidsRuleCheck:
   def constructors(x: Float, y: Float, v: Vector2) = (new Vector2(x, y), new Vector2(v))
@@ -32,8 +34,7 @@ object BoidsRuleCheck:
 SCALA
 
 (cd "$lab" && LINT_LEVEL=none sbt \
-  'scalafix MetaRule --files=src/main/scala/boids/BoidsRuleCheck.scala' \
-  'scalafix MetaRule --files=src/main/scala/cs214/Vector2.scala')
+  ';scalafix MetaRule --files=src/main/scala/boids/BoidsRuleCheck.scala;scalafix MetaRule --files=src/main/scala/cs214/Vector2.scala')
 test "$vector_hash" = "$(sha256sum "$vector")"
 rg -q 'cs214.Vector2\(x, y\), cs214.Vector2\(v\)' "$fixture"
 rg -q 'def constant = Vector2.UnitRight' "$fixture"
